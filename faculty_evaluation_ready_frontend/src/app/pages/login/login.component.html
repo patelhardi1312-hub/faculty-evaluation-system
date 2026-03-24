@@ -1,0 +1,41 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <div class="icon">🎓</div>
+    <h1>Faculty Evaluation System</h1>
+
+    <!-- ERROR -->
+    <div class="error" *ngIf="errorMessage">
+      {{errorMessage}}
+    </div>
+
+    <!-- STUDENT LOGIN -->
+    <input
+      type="text"
+      [(ngModel)]="enrollment"
+      placeholder="Enrollment Number"
+    />
+
+    <input
+      type="password"
+      [(ngModel)]="password"
+      placeholder="Password"
+    />
+
+    <!-- STUDENT BUTTON -->
+    <button class="main-btn" (click)="loginStudent()">Login</button>
+
+    <!-- FACULTY BUTTON -->
+    <button class="faculty-btn" (click)="goFacultyLogin()">
+      Login as Faculty
+    </button>
+
+    <!-- ADMIN BUTTON -->
+    <button class="admin-btn" routerLink="/admin-login">
+      Login as Admin
+    </button>
+
+  </div>
+
+</div>

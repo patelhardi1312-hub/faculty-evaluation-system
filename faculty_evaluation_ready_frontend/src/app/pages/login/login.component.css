@@ -1,0 +1,143 @@
+.login-wrapper{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:url('/images/login_bg.png') center/cover no-repeat;
+}
+
+/* CARD */
+.login-card{
+  width:380px;
+  padding:40px;
+
+  border-radius:25px;
+  background:white;
+
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+
+  text-align:center;
+}
+
+/* ICON */
+.icon{
+  font-size:55px;
+}
+
+/* TITLE */
+h1{
+  margin:10px 0 0;
+}
+
+.subtitle{
+  color:gray;
+  margin-bottom:20px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:12px;
+
+  border-radius:12px;
+  border:1px solid #ddd;
+  outline:none;
+}
+
+/* LOGIN BUTTON */
+button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:16px;
+
+  color:white;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* ADMIN BUTTON */
+.admin-btn{
+  background:white;
+  color:#667eea;
+  border:2px solid #667eea;
+}
+
+.admin-btn:hover{
+  background:#667eea;
+  color:white;
+}
+
+/* ERROR */
+.error{
+  color:red;
+  margin-bottom:10px;
+}
+.links{
+margin-top:15px;
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.links a{
+cursor:pointer;
+color:#4f46e5;
+font-size:14px;
+text-decoration:none;
+}
+
+.links a:hover{
+text-decoration:underline;
+}
+
+.faculty-box{
+margin-top:15px;
+padding-top:10px;
+border-top:1px solid #ddd;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.main-btn{
+margin-top:10px;
+padding:12px;
+width:100%;
+background:#4f46e5;
+color:white;
+border:none;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+}
+
+.faculty-btn{
+margin-top:12px;
+padding:12px;
+width:100%;
+background:#059669;
+color:white;
+border:none;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+}
+
+.admin-btn{
+margin-top:12px;
+padding:12px;
+width:100%;
+background:#ea580c;
+color:white;
+border:none;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+}

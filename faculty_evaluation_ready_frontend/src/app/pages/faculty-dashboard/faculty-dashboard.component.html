@@ -1,0 +1,111 @@
+<!-- <div class="performance">
+
+<h2>My Performance</h2>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Research</h3>
+<p>{{researchMarks}} / 10</p>
+</div>
+
+<div class="stat-card">
+<h3>Awards</h3>
+<p>{{awardMarks}} / 10</p>
+</div>
+
+<div class="stat-card">
+<h3>Books</h3>
+<p>{{bookMarks}} / 10</p>
+</div>
+
+<div class="stat-card total">
+<h3>Total</h3>
+<p>{{total}} / 30</p>
+</div>
+
+<div class="stat-card avg">
+<h3>Average</h3>
+<p>{{avg}}</p>
+</div>
+
+</div>
+</div> -->
+
+
+
+
+
+<div class="main-container">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <h1>Welcome, {{faculty?.name}}</h1>
+    <button class="back-btn" (click)="goBack()">⬅ Back</button>
+    <button class="logout" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- PERFORMANCE BOX -->
+  <div class="performance-box">
+    <h2>My Performance</h2>
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <h3>Research</h3>
+        <p>{{researchMarks}} / 10</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Awards</h3>
+        <p>{{awardMarks}} / 10</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Books</h3>
+        <p>{{bookMarks}} / 10</p>
+      </div>
+
+      <div class="stat-card total">
+        <h3>Total</h3>
+        <p>{{total}} / 30</p>
+      </div>
+
+      <div class="stat-card avg">
+        <h3>Average</h3>
+        <p>{{avg}}</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ACTION CARDS -->
+  <div class="action-section">
+
+    <div class="action-card">
+      <h3>My Profile</h3>
+      <p>View your profile details</p>
+      <button routerLink="/faculty-profile">Open</button>
+    </div>
+
+    <div class="action-card">
+      <h3>Add Research</h3>
+      <p>Submit research papers</p>
+      <button routerLink="/research-form">Add</button>
+    </div>
+
+    <div class="action-card">
+      <h3>Add Awards</h3>
+      <p>Submit awards</p>
+      <button routerLink="/awards-form">Add</button>
+    </div>
+
+    <div class="action-card">
+      <h3>Books / Workshops</h3>
+      <p>Add books or workshops</p>
+      <button routerLink="/books-form">Add</button>
+    </div>
+
+  </div>
+
+</div>

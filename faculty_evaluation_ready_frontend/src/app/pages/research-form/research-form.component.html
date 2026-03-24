@@ -1,0 +1,19 @@
+<h1 class="title">Add Research Papers</h1>
+
+<div class="form-box">
+
+<label>Paper Title</label>
+<input [(ngModel)]="title">
+
+<label>Journal Name</label>
+<input [(ngModel)]="journal">
+
+<label>Year</label>
+<input [(ngModel)]="year">
+
+<label>How many papers read this year?</label>
+<input type="number" [(ngModel)]="count">
+
+<button (click)="submit()">Submit</button>
+<button class="back-btn" (click)="goBack()">⬅ Back</button>
+</div>

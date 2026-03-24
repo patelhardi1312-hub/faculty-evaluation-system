@@ -1,0 +1,101 @@
+body{
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+/* PAGE CONTAINER */
+.form-container{
+  max-width:750px;
+  margin:60px auto;
+  background:white;
+  padding:40px;
+  border-radius:18px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.12);
+  animation:fadeIn 0.4s ease;
+}
+
+/* TITLE */
+.form-container h1{
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:600;
+  color:#111827;
+}
+
+/* LABEL */
+label{
+  font-weight:500;
+  color:#374151;
+  margin-top:15px;
+  display:block;
+  margin-bottom:6px;
+}
+
+/* INPUT */
+input, select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  font-size:15px;
+  outline:none;
+  transition:0.3s;
+}
+
+input:focus, select:focus{
+  border-color:#6366f1;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.2);
+}
+
+/* SUBMIT BUTTON */
+.submit-btn{
+  width:100%;
+  margin-top:25px;
+  padding:13px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(to right,#3b82f6,#2563eb);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.submit-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(to right,#6366f1,#4f46e5);
+  color:white;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}

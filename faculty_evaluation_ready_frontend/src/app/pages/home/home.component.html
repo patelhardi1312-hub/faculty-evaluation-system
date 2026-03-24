@@ -1,0 +1,111 @@
+<div class="home-wrapper">
+
+  <!-- TOP BAR -->
+<div class="topbar">
+
+  <div class="logo">
+    🎓 Student Feedback Portal
+  </div>
+
+  <div class="right">
+
+<div class="profile-wrapper">
+
+  <div class="avatar-btn">
+    {{student?.name?.charAt(0)}}{{student?.name?.split(' ')[1]?.charAt(0)}}
+  </div>
+
+  <div class="profile-dropdown">
+
+<div class="profile-top">
+
+<div class="avatar">
+{{student?.name?.charAt(0)}}
+</div>
+
+<div class="user-info">
+<h4>{{student?.name}}</h4>
+<span>{{student?.course}} • Sem {{student?.semester}}</span>
+</div>
+
+</div>
+
+<div class="profile-details">
+<p><b>Enrollment:</b> {{student?.enrollment}}</p>
+</div>
+
+  </div>
+
+
+</div>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+
+  </div>
+
+
+</div>
+
+
+ <!-- HEADER SECTION -->
+<div class="header">
+
+  <div class="header-left">
+    <h1>🎓 Your Feedback Shapes the Future</h1>
+
+    <p class="sub">
+      Feedback helps teachers improve and students learn better.
+    </p>
+
+    <div class="points">
+      <span>⭐ Be honest </span><br>
+      <span>⭐ Help teachers grow </span><br>
+      <span>⭐ Improve learning for everyone</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <img src="/images/feedback_banner.png" />
+  </div>
+
+</div>
+
+
+  <!-- FACULTY TITLE -->
+  <h3 class="select">👩‍🏫 Select Faculty</h3>
+
+  <!-- FACULTY GRID -->
+  <div class="grid">
+    <div
+  class="card"
+  *ngFor="let f of faculties"
+  [style.background]="f.color"
+  [routerLink]="['/faculty-detail', f.name]"
+>
+
+
+      <div class="card-center">
+
+        <!-- ✅ AUTO GIRL / BOY IMAGE -->
+        <img 
+          [src]="
+            f.name.includes('Hardi') ||
+            f.name.includes('Suhani') ||
+            f.name.includes('Asha')
+              ? '/images/girl.png'
+              : '/images/boy.png'
+          "
+        >
+
+        <h4>{{f.name}}</h4>
+        <p>{{f.subject}}</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Faculty Evaluation System</p>
+  <p>Made for Academic Purpose</p>
+</footer>

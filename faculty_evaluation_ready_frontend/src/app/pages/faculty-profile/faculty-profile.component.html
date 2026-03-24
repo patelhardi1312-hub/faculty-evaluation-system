@@ -1,0 +1,54 @@
+<div class="profile-container">
+
+  <h1 class="title">My Profile</h1>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+    <h2>{{faculty?.name}}</h2>
+    <p>{{faculty?.dept}} Department</p>
+  </div>
+
+  <!-- ================= RESEARCH ================= -->
+  <div class="section">
+    <h2>📚 Research Papers</h2>
+
+    <div *ngIf="isLoaded && researchList.length==0" class="empty">
+      No research added
+    </div>
+
+    <div class="item" *ngFor="let r of researchList || []">
+      <b>{{r.title}}</b> - {{r.journal}} ({{r.year}})
+      <span class="status">{{r.status}}</span>
+    </div>
+  </div>
+
+  <!-- ================= AWARDS ================= -->
+  <div class="section">
+    <h2>🏆 Awards</h2>
+
+    <div *ngIf="isLoaded && awardsList.length==0" class="empty">
+      No awards added
+    </div>
+    <div class="item" *ngFor="let a of awardsList || []">
+      <b>{{a.title}}</b> ({{a.year}})
+      <span class="status">{{a.status}}</span>
+    </div>
+  </div>
+
+  <!-- ================= BOOKS ================= -->
+  <div class="section">
+    <h2>📖 Books / Workshops</h2>
+
+    <div *ngIf="isLoaded && booksList.length==0" class="empty">
+      No books/workshops added
+    </div>
+
+    <div class="item" *ngFor="let b of booksList || []">
+      <b>{{b.title}}</b> - {{b.type}} ({{b.year}})
+      <span class="status">{{b.status}}</span>
+    </div>
+  </div>
+
+  <button class="back-btn" (click)="goBack()">⬅ Back</button>
+</div>
+

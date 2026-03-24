@@ -1,0 +1,61 @@
+<div class="faculty-container" *ngIf="data">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <button (click)="goHome()">← Back</button>
+        <button (click)="goHome()">Home</button>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="profile">
+
+        <div class="avatar">
+            <img *ngIf="isGirl" src="https://cdn-icons-png.flaticon.com/512/4140/4140047.png">
+            <img *ngIf="!isGirl" src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png">
+        </div>
+
+        <h1>Prof. {{name | titlecase}}</h1>
+
+        <p class="intro">
+            {{data.intro}}
+        </p>
+
+    </div>
+
+
+    <!-- INFO CARDS -->
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Work Experience</h3>
+            <p>{{data.work}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Subjects</h3>
+            <p>{{data.subjects}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Students Mentored</h3>
+            <p>{{data.students}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Awards</h3>
+            <p>{{data.awards}}</p>
+        </div>
+
+    </div>
+
+
+    <button 
+class="evaluation-btn"
+(click)="goFeedback()">
+
+Faculty Evaluation
+
+</button>
+
+
+</div>

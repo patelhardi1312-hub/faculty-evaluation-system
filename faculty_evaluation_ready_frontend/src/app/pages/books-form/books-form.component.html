@@ -1,0 +1,26 @@
+<h1>Add Books / Workshops</h1>
+
+<div class="form-box">
+
+<label>Title</label>
+<input [(ngModel)]="title">
+
+<label>Type</label>
+<select [(ngModel)]="type">
+<option>Book</option>
+<option>Workshop</option>
+</select>
+
+<label>Year</label>
+<input [(ngModel)]="year">
+
+<label>Role</label>
+<select [(ngModel)]="role">
+<option>Author</option>
+<option>Participant</option>
+<option>Speaker</option>
+</select>
+
+<button (click)="submit()">Submit</button>
+<button class="back-btn" (click)="goBack()">⬅ Back</button>
+</div>

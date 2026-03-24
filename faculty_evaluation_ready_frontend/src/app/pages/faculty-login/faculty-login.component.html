@@ -1,0 +1,19 @@
+<div class="login-wrapper">
+
+ <div class="login-card">
+
+  <div class="icon">👩‍🏫</div>
+  <h1>Faculty Login</h1>
+
+  <div class="error" *ngIf="errorMessage">
+   {{errorMessage}}
+  </div>
+
+  <input [(ngModel)]="username" placeholder="Username">
+  <input [(ngModel)]="password" type="password" placeholder="Password">
+
+  <button class="main-btn" (click)="login()">Login</button>
+
+ </div>
+
+</div>

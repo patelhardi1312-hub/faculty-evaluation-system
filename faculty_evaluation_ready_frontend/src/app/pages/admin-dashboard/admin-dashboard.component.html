@@ -1,0 +1,374 @@
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+<h2>🎓 Admin</h2>
+
+<button (click)="selectedSection='dashboard'">Dashboard</button>
+<button (click)="selectedSection='students'">Students</button>
+<button (click)="selectedSection='feedback'">Feedback</button>
+<button (click)="selectedSection='approvals'">Approvals</button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- ================= DASHBOARD ================= -->
+
+<div *ngIf="selectedSection==='dashboard'">
+
+<h1>Admin Analytics</h1>
+
+<div class="cards">
+
+<div class="card blue">
+<p>Total Students</p>
+<h2>{{students.length}}</h2>
+</div>
+
+<div class="card purple">
+<p>Total Faculty</p>
+<h2>{{faculty.length}}</h2>
+</div>
+
+<div class="card green">
+<p>Total Feedback</p>
+<h2>{{feedback.length}}</h2>
+</div>
+
+</div>
+
+<h2 class="section-title">🏆 Top Faculty</h2>
+
+<div class="leaderboard">
+<div *ngFor="let f of topFaculty" class="leader-card">
+<h3>{{f.name}}</h3>
+<p>⭐ {{f.avg}}</p>
+</div>
+</div>
+
+<div *ngIf="lowFaculty.length" class="alert">
+⚠️ Some faculty are rated below 2.5 — Needs attention!
+</div>
+
+</div>
+
+<!-- ================= STUDENTS ================= -->
+
+<div *ngIf="selectedSection==='students'">
+
+<h2>Students</h2>
+
+<div class="add-box">
+
+<input [(ngModel)]="newName" placeholder="Name" required>
+<input [(ngModel)]="newEnrollment" placeholder="Enrollment" required>
+<input [(ngModel)]="newCourse" placeholder="Course" required>
+<input [(ngModel)]="newSemester" placeholder="Semester" required>
+
+<button type="button" (click)="addStudent()">Add</button>
+
+</div>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Enrollment</th>
+<th>Course</th>
+<th>Semester</th>
+<th>Actions</th>
+</tr>
+
+<tr *ngFor="let s of students">
+
+<!-- NAME -->
+
+<td>
+<span *ngIf="editId !== s._id">{{s.name}}</span>
+<input *ngIf="editId === s._id" [(ngModel)]="editName">
+</td>
+
+<!-- ENROLLMENT -->
+
+<td>
+<span *ngIf="editId !== s._id">{{s.enrollment}}</span>
+<input *ngIf="editId === s._id" [(ngModel)]="editEnrollment">
+</td>
+
+<!-- COURSE -->
+
+<td>
+<span *ngIf="editId !== s._id">{{s.course}}</span>
+<input *ngIf="editId === s._id" [(ngModel)]="editCourse">
+</td>
+
+<!-- SEMESTER -->
+
+<td>
+<span *ngIf="editId !== s._id">{{s.semester}}</span>
+<input *ngIf="editId === s._id" [(ngModel)]="editSemester">
+</td>
+
+<!-- ACTIONS -->
+
+<td>
+
+<button *ngIf="editId !== s._id" (click)="startEdit(s)">Edit</button>
+
+<button *ngIf="editId === s._id" (click)="saveEdit(s)">Save</button>
+
+<button (click)="deleteStudent(s._id)">Delete</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ================= FEEDBACK ================= -->
+
+<div *ngIf="selectedSection==='feedback'" class="feedback-page">
+
+<div class="feedback-header">
+<h2>⬅ Feedback Analytics</h2>
+</div>
+
+<div class="faculty-box">
+
+<label>Select Faculty</label>
+
+<select [(ngModel)]="selectedFaculty"
+(change)="filterFeedback()">
+
+<option value="">Select Faculty</option>
+
+<option *ngFor="let f of faculty"
+[value]="f.name">
+
+{{f.name}}
+
+</option>
+
+</select>
+
+</div>
+
+<!-- STATS -->
+
+<div class="feedback-stats">
+
+<div class="stat-card blue">
+<p>Total Feedback</p>
+<h2>{{filteredFeedback.length}}</h2>
+</div>
+
+<div class="stat-card orange">
+<p>Average Rating</p>
+<h2>{{avgRating}}</h2>
+</div>
+
+</div>
+
+<!-- FEEDBACK LIST -->
+
+<div class="feedback-list">
+
+<div *ngIf="filteredFeedback.length === 0" class="no-feedback">
+No feedback available for this faculty.
+</div>
+
+<div *ngFor="let f of filteredFeedback" class="feedback-card">
+
+<div class="feedback-top">
+
+<span class="enroll">
+Enrollment: {{f.enrollment}}
+</span>
+
+<span class="rating">
+⭐ Rating: {{f.average | number:'1.1-1'}}
+</span>
+
+</div>
+
+<hr>
+
+<div class="ratings">
+
+<p>Teaching: {{f.q1}}</p>
+<p>Communication: {{f.q2}}</p>
+<p>Knowledge: {{f.q3}}</p>
+<p>Interaction: {{f.q4}}</p>
+<p>Punctuality: {{f.q5}}</p>
+<p>Overall: {{f.average | number:'1.1-1'}}</p>
+
+</div>
+
+<hr>
+
+<div class="comment-box">
+
+<b>Comment</b>
+<p>{{f.comment || "No comment provided."}}</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= APPROVALS ================= -->
+
+<div *ngIf="selectedSection==='approvals'">
+
+<h1>Approval Manager</h1>
+
+<!-- RESEARCH -->
+
+<div class="panel">
+
+<h2>📚 Research Approval</h2>
+
+<table>
+
+<tr>
+<th>Faculty</th>
+<th>Title</th>
+<th>Journal</th>
+<th>Papers</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr *ngFor="let r of researchList">
+
+<td>{{r.faculty}}</td>
+<td>{{r.title}}</td>
+<td>{{r.journal}}</td>
+<td>{{r.count}}</td>
+
+<td>
+
+<span class="badge pending" *ngIf="r.status=='pending'">Pending</span>
+<span class="badge approved" *ngIf="r.status=='approved'">Approved</span>
+<span class="badge rejected" *ngIf="r.status=='rejected'">Rejected</span>
+
+</td>
+
+<td>
+
+<button class="approve" *ngIf="r.status=='pending'" (click)="approveResearch(r._id)">Approve</button>
+
+<button class="reject" *ngIf="r.status=='pending'" (click)="rejectResearch(r._id)">Reject</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- AWARDS -->
+
+<div class="panel">
+
+<h2>🏆 Awards Approval</h2>
+
+<table>
+
+<tr>
+<th>Faculty</th>
+<th>Title</th>
+<th>Year</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr *ngFor="let a of awardsList">
+
+<td>{{a.faculty}}</td>
+<td>{{a.title}}</td>
+<td>{{a.year}}</td>
+
+<td>
+
+<span class="badge pending" *ngIf="a.status=='pending'">Pending</span>
+<span class="badge approved" *ngIf="a.status=='approved'">Approved</span>
+<span class="badge rejected" *ngIf="a.status=='rejected'">Rejected</span>
+
+</td>
+
+<td>
+
+<button class="approve" *ngIf="a.status=='pending'" (click)="approveAward(a._id)">Approve</button>
+
+<button class="reject" *ngIf="a.status=='pending'" (click)="rejectAward(a._id)">Reject</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- BOOKS -->
+
+<div class="panel">
+
+<h2>📖 Books / Workshops</h2>
+
+<table>
+
+<tr>
+<th>Faculty</th>
+<th>Title</th>
+<th>Type</th>
+<th>Year</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr *ngFor="let b of booksList">
+
+<td>{{b.faculty}}</td>
+<td>{{b.title}}</td>
+<td>{{b.type}}</td>
+<td>{{b.year}}</td>
+
+<td>
+
+<span class="badge pending" *ngIf="b.status=='pending'">Pending</span>
+<span class="badge approved" *ngIf="b.status=='approved'">Approved</span>
+<span class="badge rejected" *ngIf="b.status=='rejected'">Rejected</span>
+
+</td>
+
+<td>
+
+<button class="approve" *ngIf="b.status=='pending'" (click)="approveBook(b._id)">Approve</button>
+
+<button class="reject" *ngIf="b.status=='pending'" (click)="rejectBook(b._id)">Reject</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

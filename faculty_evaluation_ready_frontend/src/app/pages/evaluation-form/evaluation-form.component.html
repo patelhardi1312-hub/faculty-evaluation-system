@@ -1,0 +1,50 @@
+<div class="page">
+
+  <div class="card">
+
+    <h2>{{facultyName}}</h2>
+
+    <p class="avg">
+      Average: {{average || 0}} / 5
+    </p>
+
+    <!-- QUESTIONS -->
+
+    <div class="question" *ngFor="let q of [1,2,3,4,5,6]; let i=index">
+
+      <label>
+        {{['Teaching','Communication','Knowledge','Interaction','Punctuality','Overall'][i]}}
+      </label>
+
+      <div class="stars">
+        <span 
+          *ngFor="let s of [1,2,3,4,5]"
+          (click)="rate(q,s)"
+          [class.active]="
+          (q==1 && q1>=s) ||
+          (q==2 && q2>=s) ||
+          (q==3 && q3>=s) ||
+          (q==4 && q4>=s) ||
+          (q==5 && q5>=s) ||
+          (q==6 && q6>=s)
+          ">
+          ★
+        </span>
+      </div>
+
+    </div>
+
+    <!-- COMMENT -->
+    <textarea
+      [(ngModel)]="comment"
+      placeholder="Write feedback..."
+    ></textarea>
+
+    <!-- BUTTON -->
+    <button (click)="submit()">
+      Submit Feedback
+    </button>
+
+  </div>
+
+</div>

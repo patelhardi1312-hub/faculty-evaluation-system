@@ -1,0 +1,99 @@
+.faculty-container{
+    padding:40px;
+    background:#f4f7fb;
+    min-height:100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* TOP BAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:40px;
+}
+
+.topbar button{
+    background:#2b6cb0;
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.topbar button:hover{
+    background:#1e4e8c;
+}
+
+
+/* PROFILE */
+.profile{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+.avatar img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.profile h1{
+    margin-top:15px;
+    font-size:32px;
+    color:#1a202c;
+}
+
+.intro{
+    margin-top:10px;
+    font-size:18px;
+    color:#4a5568;
+}
+
+
+/* CARDS */
+.card-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#2b6cb0;
+}
+
+
+/* BUTTON */
+.evaluation-btn{
+    margin-top:50px;
+    width:100%;
+    padding:16px;
+    font-size:18px;
+    font-weight:700;
+    background:linear-gradient(90deg,#667eea,#5a67d8);
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.evaluation-btn:hover{
+    opacity:.9;
+}

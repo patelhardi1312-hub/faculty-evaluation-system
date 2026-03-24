@@ -1,0 +1,25 @@
+<div class="form-container">
+
+  <h1>🏆 Add Awards</h1>
+
+  <label>Award Name</label>
+  <input [(ngModel)]="title">
+
+  <label>Organization</label>
+  <input [(ngModel)]="org">
+
+  <label>Year</label>
+  <input [(ngModel)]="year">
+
+  <label>Level</label>
+  <select [(ngModel)]="level">
+    <option value="College">College</option>
+    <option value="National">National</option>
+    <option value="International">International</option>
+  </select>
+
+  <button class="submit-btn" (click)="submit()">Submit</button>
+
+  <button class="back-btn" (click)="goBack()">← Back</button>
+
+</div>

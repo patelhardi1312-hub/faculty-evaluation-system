@@ -1,0 +1,54 @@
+.admin-wrapper{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.card{
+  width:380px;
+  padding:40px;
+  border-radius:20px;
+  background:white;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+
+h1{
+  margin-bottom:5px;
+}
+
+p{
+  color:gray;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:12px;
+  background:#667eea;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#5563c1;
+}
+
+.error{
+  color:red;
+  margin-top:5px;
+}

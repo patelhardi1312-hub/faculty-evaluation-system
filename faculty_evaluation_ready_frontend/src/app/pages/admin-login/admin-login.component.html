@@ -1,0 +1,31 @@
+<div class="admin-wrapper">
+
+  <div class="card">
+
+    <h1>Admin Panel</h1>
+    <p>Secure login</p>
+
+    <input
+      type="text"
+      placeholder="Username"
+      [(ngModel)]="username"
+    />
+
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="password"
+      (keyup.enter)="login()"
+    />
+
+    <div class="error" *ngIf="error">
+      {{error}}
+    </div>
+
+    <button (click)="login()">
+      Login
+    </button>
+
+  </div>
+
+</div>
